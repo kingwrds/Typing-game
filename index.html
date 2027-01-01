@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Game</title>
+    <link rel="stylesheet" href="style.css?v=naruto-local">
+    <link rel="stylesheet" 
+href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+
+    <main class="game-container">
+        <h1>Wrds Typing Game</h1>
+        <p id="intro-text">Test your typing speed and accuracy, Datebayooo!</p>
+
+        <div class="game-info" aria-label="Game statistics">
+            <div>Level: <span id="level">1</span></div>
+            <div>Score: <span id="score">0</span></div>
+            <div>High Score: <span id="high-score">0</span></div>
+            <div>Streak: <span id="streak">0</span></div>
+            <div>WPM: <span id="wpm">0</span></div>
+            <div>Accuracy: <span id="accuracy">100%</span></div>
+            <div>Lifelines: <span id="lifelines">5</span></div>
+        </div>
+
+        <div id="level-progress" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+            <div id="level-progress-bar"></div>
+        </div>
+
+        <div id="falling-area" aria-label="Falling word area">
+            <div id="word-display"></div>
+        </div>
+
+        <label class="sr-only" for="typing-input">Word to type</label>
+        <input
+            type="text"
+            id="typing-input"
+            placeholder="Type the word here..."
+            autocomplete="off"
+            spellcheck="false"
+            disabled
+        >
+
+        <div class="game-buttons">
+            <button id="start-button" type="button">Start Game</button>
+            <button id="stop-button" type="button" disabled>Stop</button>
+        </div>
+
+        <p id="message" role="status" aria-live="polite">Press Start Game to begin!</p>
+
+        <button id="mute-button" class="mute-button" type="button" aria-label="Mute music" title="Mute music">♪</button>
+
+        <section class="audio-settings" aria-label="Audio settings">
+            <label>
+                <input id="music-toggle" type="checkbox">
+                Music
+            </label>
+            <input id="music-volume" type="range" min="0" max="100" value="50" aria-label="Music volume">
+            <label>
+                <input id="effects-toggle" type="checkbox">
+                Sound effects
+            </label>
+            <input id="effects-volume" type="range" min="0" max="100" value="50" aria-label="Sound effects volume">
+        </section>
+
+        <div id="level-up-overlay" role="status" aria-live="polite" hidden>
+            <span>Level Up</span>
+            <strong id="level-up-number">2</strong>
+        </div>
+
+        <section id="game-summary" aria-label="Game summary" hidden>
+            <h2>Round Complete</h2>
+            <p id="summary-message"></p>
+            <div class="summary-stats">
+                <div>Final Score <strong id="final-score">0</strong></div>
+                <div>Highest Level <strong id="highest-level">1</strong></div>
+                <div>WPM <strong id="final-wpm">0</strong></div>
+                <div>Accuracy <strong id="final-accuracy">100%</strong></div>
+                <div>Words Typed <strong id="final-words">0</strong></div>
+                <div>Mistakes <strong id="final-mistakes">0</strong></div>
+                <div>Average Time / Word <strong id="average-word-time">0.0s</strong></div>
+                <div>Longest Streak <strong id="longest-streak">0</strong></div>
+                <div>Improvement <strong id="session-improvement">-</strong></div>
+            </div>
+            <p id="frequent-mistake">Most missed letter: -</p>
+            <p id="personal-stats">Best WPM: 0 | Average WPM: 0 | Accuracy: 100%</p>
+            <button id="restart-button" type="button">Restart</button>
+        </section>
+    </main>
+
+    <script src="script.js?v=20270101-progress"></script>
+</body>
+</html>
